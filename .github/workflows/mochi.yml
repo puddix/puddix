@@ -1,0 +1,65 @@
+name: mochi
+on:
+  schedule:
+    - cron: "15 0 * * *" # 每天北京时间 08:15 更新
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mochi
+  cancel-in-progress: false
+jobs:
+  mochi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: checkout mochi generator
+        uses: actions/checkout@v7
+        with:
+          repository: sohamd22/mochi-github
+          ref: v1
+          path: .mochi-src
+      - name: draw mochi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import html, os, sys
+          sys.path.insert(0, ".mochi-src")
+          import card
+
+          user = os.environ.get("GITHUB_REPOSITORY_OWNER", "Puddix")
+          days, kinds, _ = card.load(None, user)
+          s = card.read(days, kinds, south=False, mood="thrilled")
+          s["count"], s["when"] = days[max(days)], "today"
+          s["items"] = ["pencil", "scarf"]
+          me = {
+              "name": "Puddix",
+              "role": "Student & Developer exploring AI & Big Data",
+              "fields": "coding, ai, data engineering, seatunnel",
+              "logo": None,
+              "color": None,
+          }
+          os.makedirs("assets", exist_ok=True)
+          for theme in card.THEMES:
+              for layout, suffix in (("wide", ""), ("phone", "-phone")):
+                  with open(f"assets/mochi-{theme}{suffix}.svg", "w", encoding="utf-8") as f:
+                      svg = card.draw(s, theme, me, layout)
+                      svg = svg.replace(" this week", " last 7 days").replace(" this year", " past year")
+                      # Mochi bolds the whole role when it has no " at " separator.
+                      tag = '<tspan font-weight="650">'
+                      prefix = html.escape("Student & Developer exploring ")
+                      f.write(svg.replace(tag + prefix, prefix + tag))
+          PY
+      - name: save him if he changed
+        run: |
+          rm -rf .mochi-src
+          pictures=(assets/mochi-{light,dark}{,-phone}.svg)
+          git add "${pictures[@]}"
+          if git diff --cached --quiet -- "${pictures[@]}"; then echo "he hasn't changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw Mochi" -- "${pictures[@]}"
+          git pull --rebase
+          git push

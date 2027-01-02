@@ -1,0 +1,118 @@
+name: Generate Contribution Arcade
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 每天 UTC 00:00（北京时间 08:00）更新
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-arcade
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Breakout contribution graphs
+        env:
+          LANG: en_US.UTF-8
+        uses: abozanona/pacman-contribution-graph@v5.0.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: breakout
+
+      - name: Blend contribution graphs into the GitHub page
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          # Renderer v5 colors -> GitHub contribution-default-bgColor levels 0-4.
+          # Translucent level 0 blends to #eff2f5 on white and #151b23 on #0d1117.
+          palettes = {
+              "": dict(zip(
+                  ("#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"),
+                  ("#00306010", "#aceebb", "#4ac26b", "#2da44e", "#116329"),
+              )),
+              "-dark": dict(zip(
+                  ("#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"),
+                  ("#8db1d610", "#033a16", "#196c2e", "#2ea043", "#56d364"),
+              )),
+          }
+          for suffix, palette in palettes.items():
+              path = Path(f"dist/breakout-contribution-graph{suffix}.svg")
+              svg = path.read_text(encoding="utf-8")
+              root = ET.fromstring(svg)
+              background = root.find('./{*}rect[@width="100%"][@height="100%"]')
+              if background is None:
+                  raise ValueError(f"Unexpected background in {path}")
+              root.remove(background)
+
+              # Empty cells also appear in the animation after a brick breaks.
+              for cell in root.findall("./{*}rect"):
+                  if cell.get("id") == "paddle":
+                      cell.set("fill", "#388bfd")
+                  elif cell.get("fill") in palette:
+                      cell.set("fill", palette[cell.get("fill")])
+                  for animation in cell.findall('./{*}animate[@attributeName="fill"]'):
+                      values = animation.get("values").split(";")
+                      animation.set("values", ";".join(palette.get(v, v) for v in values))
+              root.find('./{*}circle[@id="ball"]').set("fill", "#388bfd")
+              # Expand the viewport without moving the game or its animation paths.
+              width = int(root.get("width")) + 44
+              height = int(root.get("height")) + 9
+              root.attrib.update(width=str(width), height=str(height), viewBox=f"-44 -9 {width} {height}")
+              root.set("font-family", "Arial, sans-serif")
+              root.set("font-size", "15")
+              root.set("fill", "#9198a1" if suffix else "#59636e")
+
+              months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+              labels = []
+              for label in root.findall("./{*}text"):
+                  if not label.text:
+                      root.remove(label)
+                      continue
+                  number = label.text.removesuffix("月")
+                  label.text = months[int(number) - 1] if number.isdigit() else label.text[:3]
+                  x = min(int(label.get("x")) - 10, width - 76)
+                  label.attrib = {"x": str(x), "y": "7"}
+                  labels.append(label)
+              # Hide the partial first month if its label overlaps the next.
+              if len(labels) > 1 and int(labels[1].get("x")) - int(labels[0].get("x")) < 36:
+                  root.remove(labels[0])
+              for row, day in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+                  cell = root.find(f'./{{*}}rect[@id="c-0-{row}"]')
+                  center = int(cell.get("y")) + int(cell.get("height")) // 2
+                  label = ET.SubElement(root, "{http://www.w3.org/2000/svg}text", x="-42", y=str(center))
+                  label.set("dominant-baseline", "central")
+                  label.text = day
+
+              ET.register_namespace("", "http://www.w3.org/2000/svg")
+              ET.ElementTree(root).write(path, encoding="utf-8")
+          PY
+
+      - name: Update README images
+        run: |
+          cp dist/breakout-contribution-graph{,-dark}.svg assets/
+          git add assets/breakout-contribution-graph{,-dark}.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh contribution graphs"
+          git pull --rebase
+          git push
+
+      - name: Publish generated SVGs
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

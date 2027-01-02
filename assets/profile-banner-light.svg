@@ -1,0 +1,661 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6fbf8"/>
+      <stop offset="100%" stop-color="#eef7f1"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#40c463" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#9be9a8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#40c463" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="22%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#9be9a8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#9be9a8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0.5" y="0.5" width="799" height="249" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .dot { transform-box: fill-box; transform-origin: center; }
+    @keyframes blink { 0%, 49% { opacity: 0.9; } 50%, 100% { opacity: 0.12; } }
+    @keyframes shimmer {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.16); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    .cursor { animation: blink 1.1s steps(1, end) infinite; }
+    .tw1 { animation: twinkle 3.6s ease-in-out infinite; }
+    .tw2 { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
+    .tw3 { animation: twinkle 5.1s ease-in-out 2.0s infinite; }
+    @keyframes c0 { 0% { opacity: 0; transform: translate(41.3px, 9.4px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k0 { animation: c0 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k0 { animation: c0 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c1 { 0% { opacity: 0; transform: translate(51.6px, 22.4px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k1 { animation: c1 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k1 { animation: c1 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c2 { 0% { opacity: 0; transform: translate(52.6px, 39.0px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k2 { animation: c2 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k2 { animation: c2 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c3 { 0% { opacity: 0; transform: translate(22.4px, 29.8px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k3 { animation: c3 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k3 { animation: c3 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c4 { 0% { opacity: 0; transform: translate(12.4px, 44.0px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k4 { animation: c4 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k4 { animation: c4 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c5 { 0% { opacity: 0; transform: translate(-8.0px, 56.2px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k5 { animation: c5 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k5 { animation: c5 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c6 { 0% { opacity: 0; transform: translate(-21.3px, 36.1px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k6 { animation: c6 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k6 { animation: c6 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c7 { 0% { opacity: 0; transform: translate(-46.5px, 41.1px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k7 { animation: c7 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k7 { animation: c7 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c8 { 0% { opacity: 0; transform: translate(-39.9px, 20.7px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k8 { animation: c8 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k8 { animation: c8 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c9 { 0% { opacity: 0; transform: translate(-64.4px, 18.6px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k9 { animation: c9 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k9 { animation: c9 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c10 { 0% { opacity: 0; transform: translate(-88.6px, 9.6px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k10 { animation: c10 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k10 { animation: c10 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c11 { 0% { opacity: 0; transform: translate(-60.8px, -21.3px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k11 { animation: c11 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k11 { animation: c11 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c12 { 0% { opacity: 0; transform: translate(-75.1px, -17.0px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k12 { animation: c12 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k12 { animation: c12 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c13 { 0% { opacity: 0; transform: translate(-41.7px, -18.2px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k13 { animation: c13 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k13 { animation: c13 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c14 { 0% { opacity: 0; transform: translate(-44.9px, -33.3px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k14 { animation: c14 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k14 { animation: c14 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c15 { 0% { opacity: 0; transform: translate(-37.5px, -50.0px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k15 { animation: c15 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k15 { animation: c15 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c16 { 0% { opacity: 0; transform: translate(-10.4px, -36.6px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k16 { animation: c16 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k16 { animation: c16 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c17 { 0% { opacity: 0; transform: translate(7.0px, -48.8px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k17 { animation: c17 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k17 { animation: c17 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c18 { 0% { opacity: 0; transform: translate(17.1px, -29.1px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k18 { animation: c18 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k18 { animation: c18 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c19 { 0% { opacity: 0; transform: translate(39.6px, -35.0px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k19 { animation: c19 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k19 { animation: c19 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c20 { 0% { opacity: 0; transform: translate(67.5px, -35.0px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k20 { animation: c20 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k20 { animation: c20 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c21 { 0% { opacity: 0; transform: translate(53.5px, -15.4px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k21 { animation: c21 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k21 { animation: c21 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c22 { 0% { opacity: 0; transform: translate(76.8px, -8.4px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k22 { animation: c22 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k22 { animation: c22 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+    @keyframes c23 { 0% { opacity: 0; transform: translate(48.8px, -15.3px) scale(0.32); } 65% { opacity: 0.96; } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+    .k23 { animation: c23 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g.k23 { animation: c23 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, shimmer 3.2s ease-in-out infinite; }
+  </style>
+  <g clip-path="url(#cardClip)">
+    <rect x="0.5" y="0.5" width="799" height="249" rx="16" fill="url(#cardBg)"/>
+    <rect x="0" y="0" width="800" height="250" fill="url(#glow1)"/>
+    <rect x="0" y="0" width="800" height="250" fill="url(#glow2)"/>
+    <text x="36" y="34" class="mono" font-size="13" font-weight="600" fill="#244732">&gt;_ ~/Puddix</text>
+    <rect x="148" y="23" width="6.5" height="13" rx="1.2" fill="#2da44e" opacity="0.82" class="cursor"/>
+    <rect x="36" y="42" width="24" height="2" rx="1" fill="#2da44e"/>
+    <text x="764" y="34" text-anchor="end" class="mono" font-size="10.5" font-weight="500" letter-spacing="1.4" fill="#5c7867">CODING × AI · ARCMD</text>
+    <rect x="48" y="61" width="4.5" height="4.5" rx="1" fill="#2da44e"/>
+    <text x="58" y="66" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.5" fill="#5c7867">HELLO, WORLD</text>
+    <text x="752" y="66" text-anchor="end" class="mono" font-size="9.5" font-weight="500" letter-spacing="1.4" fill="#5c7867">[ Puddix ]</text>
+    <g fill="none" stroke="#b9d6c4" stroke-width="1.4" stroke-linecap="round">
+      <path d="M 68 92 L 68 78 L 82 78"/>
+      <path d="M 718 78 L 732 78 L 732 92"/>
+      <path d="M 68 168 L 68 182 L 82 182"/>
+      <path d="M 718 182 L 732 182 L 732 168"/>
+    </g>
+    <pattern id="gridPat" x="98.20" y="86.20" width="6.80" height="6.80" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="5.20" height="5.20" rx="1.20" fill="#e6f0ea" opacity="0.62"/>
+    </pattern>
+    <rect x="98.20" y="86.20" width="603.60" height="86.80" fill="url(#gridPat)"/>
+    <g id="bg-grid">
+      <rect x="179.80" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="213.80" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="295.40" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="315.80" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="343.00" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="363.40" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="424.60" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="479.00" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="547.00" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="567.40" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="574.20" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="587.80" y="86.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="193.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="207.00" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="315.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="329.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="343.00" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="424.60" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="431.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="492.60" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="499.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="601.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="621.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="635.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="662.60" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="676.20" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="689.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="118.60" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="145.80" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="200.20" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="220.60" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="227.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="261.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="309.00" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="356.60" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="363.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="411.00" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="431.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="451.80" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="485.80" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="492.60" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="560.60" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="635.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="689.80" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="98.20" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="145.80" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="159.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="193.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="200.20" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="343.00" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="390.60" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="411.00" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="417.80" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="431.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="499.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="526.60" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="533.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="560.60" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="642.20" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="669.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="689.80" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="98.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="105.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="111.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="139.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="152.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="159.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="179.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="200.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="220.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="261.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="329.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="370.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="404.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="492.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="506.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="519.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="587.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="649.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="662.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="179.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="227.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="254.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="363.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="370.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="424.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="431.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="438.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="451.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="465.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="499.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="526.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="540.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="587.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="594.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="105.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="111.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="139.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="179.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="220.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="241.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="336.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="363.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="390.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="404.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="424.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="431.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="451.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="472.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="594.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="615.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="642.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="696.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="105.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="139.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="152.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="227.40" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="234.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="241.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="288.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="343.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="370.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="417.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="438.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="445.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="506.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="594.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="683.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="696.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="98.20" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="186.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="220.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="241.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="281.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="336.20" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="349.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="377.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="390.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="445.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="479.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="513.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="540.20" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="601.40" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="615.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="628.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="635.40" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="689.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="132.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="166.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="179.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="186.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="213.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="220.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="234.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="295.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="302.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="336.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="349.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="383.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="411.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="465.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="499.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="506.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="513.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="553.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="574.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="587.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="601.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="621.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="635.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="642.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="669.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="139.00" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="213.80" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="288.60" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="302.20" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="322.60" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="363.40" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="377.00" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="431.40" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="472.20" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="479.00" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="567.40" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="594.60" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="649.00" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="669.40" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="683.00" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="173.00" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="186.60" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="268.20" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="309.00" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="363.40" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="377.00" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="445.00" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="451.80" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="567.40" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="574.20" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="655.80" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="689.80" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw3"/>
+      <rect x="118.60" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="152.60" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw3"/>
+      <rect x="227.40" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="356.60" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="370.20" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="417.80" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw1"/>
+      <rect x="451.80" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="458.60" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="479.00" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="513.00" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="553.80" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw2"/>
+      <rect x="587.80" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+      <rect x="621.80" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#bde3c8" opacity="0.86" class="tw1"/>
+      <rect x="642.20" y="167.80" width="5.20" height="5.20" rx="1.20" fill="#d4eadb" opacity="0.78" class="tw2"/>
+    </g>
+    <g id="hero-dots" aria-label="Hi, I'm Puddix">
+      <rect class="dot k20" x="105.00" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.28s"/>
+      <rect class="dot k16" x="111.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.42s"/>
+      <rect class="dot k20" x="139.00" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.41s"/>
+      <rect class="dot k7" x="145.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.48s"/>
+      <rect class="dot k6" x="173.00" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.56s"/>
+      <rect class="dot k3" x="179.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.44s"/>
+      <rect class="dot k21" x="247.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.79s"/>
+      <rect class="dot k6" x="254.60" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.80s"/>
+      <rect class="dot k0" x="261.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.81s"/>
+      <rect class="dot k13" x="268.20" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.65s"/>
+      <rect class="dot k8" x="275.00" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.81s"/>
+      <rect class="dot k17" x="281.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.69s"/>
+      <rect class="dot k3" x="295.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.90s"/>
+      <rect class="dot k15" x="302.20" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.86s"/>
+      <rect class="dot g k11" x="404.20" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.18s,2.94s"/>
+      <rect class="dot g k20" x="411.00" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.13s,2.64s"/>
+      <rect class="dot g k3" x="417.80" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.09s,2.70s"/>
+      <rect class="dot g k5" x="424.60" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.20s,2.76s"/>
+      <rect class="dot g k13" x="431.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.16s,2.82s"/>
+      <rect class="dot g k7" x="540.20" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.24s,2.88s"/>
+      <rect class="dot g k17" x="547.00" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.19s,2.94s"/>
+      <rect class="dot g k19" x="594.60" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.28s,3.00s"/>
+      <rect class="dot g k23" x="601.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.07s,2.64s"/>
+      <rect class="dot g k0" x="628.60" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.13s,2.70s"/>
+      <rect class="dot g k4" x="635.40" y="93.00" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.11s,2.94s"/>
+      <rect class="dot k11" x="105.00" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.26s"/>
+      <rect class="dot k3" x="111.80" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.38s"/>
+      <rect class="dot k0" x="139.00" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.39s"/>
+      <rect class="dot k22" x="145.80" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.48s"/>
+      <rect class="dot k7" x="173.00" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.54s"/>
+      <rect class="dot k20" x="179.80" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.46s"/>
+      <rect class="dot k20" x="261.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.68s"/>
+      <rect class="dot k0" x="268.20" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.75s"/>
+      <rect class="dot k8" x="295.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.83s"/>
+      <rect class="dot k6" x="302.20" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.78s"/>
+      <rect class="dot g k2" x="404.20" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.26s,3.00s"/>
+      <rect class="dot g k19" x="411.00" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.03s,2.64s"/>
+      <rect class="dot g k13" x="417.80" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.21s,2.70s"/>
+      <rect class="dot g k4" x="424.60" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.10s,2.64s"/>
+      <rect class="dot g k5" x="431.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.14s,2.70s"/>
+      <rect class="dot g k6" x="438.20" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.15s,2.64s"/>
+      <rect class="dot g k0" x="540.20" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.19s,2.70s"/>
+      <rect class="dot g k22" x="547.00" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.15s,2.64s"/>
+      <rect class="dot g k3" x="594.60" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.23s,2.70s"/>
+      <rect class="dot g k11" x="601.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.15s,2.94s"/>
+      <rect class="dot g k21" x="628.60" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.13s,3.00s"/>
+      <rect class="dot g k2" x="635.40" y="99.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.10s,2.64s"/>
+      <rect class="dot k21" x="105.00" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.37s"/>
+      <rect class="dot k4" x="111.80" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.30s"/>
+      <rect class="dot k7" x="139.00" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.55s"/>
+      <rect class="dot k11" x="145.80" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.40s"/>
+      <rect class="dot k17" x="261.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.82s"/>
+      <rect class="dot k1" x="268.20" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.80s"/>
+      <rect class="dot k3" x="302.20" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.90s"/>
+      <rect class="dot g k4" x="404.20" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.13s,2.70s"/>
+      <rect class="dot g k4" x="411.00" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.20s,2.76s"/>
+      <rect class="dot g k10" x="431.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.09s,2.82s"/>
+      <rect class="dot g k21" x="438.20" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.28s,2.88s"/>
+      <rect class="dot g k22" x="540.20" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.15s,2.94s"/>
+      <rect class="dot g k7" x="547.00" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.23s,3.00s"/>
+      <rect class="dot g k6" x="594.60" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.21s,2.70s"/>
+      <rect class="dot g k4" x="601.40" y="106.60" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.07s,2.76s"/>
+      <rect class="dot k8" x="105.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.37s"/>
+      <rect class="dot k4" x="111.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.35s"/>
+      <rect class="dot k23" x="139.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.55s"/>
+      <rect class="dot k13" x="145.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.37s"/>
+      <rect class="dot k9" x="166.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.50s"/>
+      <rect class="dot k5" x="173.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.59s"/>
+      <rect class="dot k19" x="179.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.44s"/>
+      <rect class="dot k8" x="261.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.73s"/>
+      <rect class="dot k22" x="268.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.84s"/>
+      <rect class="dot k2" x="295.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.84s"/>
+      <rect class="dot k1" x="322.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.93s"/>
+      <rect class="dot k23" x="329.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.86s"/>
+      <rect class="dot k15" x="336.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.99s"/>
+      <rect class="dot k22" x="356.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:1.07s"/>
+      <rect class="dot k11" x="363.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.94s"/>
+      <rect class="dot k3" x="370.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:1.07s"/>
+      <rect class="dot g k21" x="404.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.23s,2.82s"/>
+      <rect class="dot g k4" x="411.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.20s,2.88s"/>
+      <rect class="dot g k4" x="431.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.19s,2.94s"/>
+      <rect class="dot g k11" x="438.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.18s,2.40s"/>
+      <rect class="dot g k4" x="458.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.35s,2.46s"/>
+      <rect class="dot g k18" x="465.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.30s,2.40s"/>
+      <rect class="dot g k3" x="485.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.18s,2.46s"/>
+      <rect class="dot g k16" x="492.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.36s,3.18s"/>
+      <rect class="dot g k7" x="519.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.26s,2.40s"/>
+      <rect class="dot g k1" x="526.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.35s,2.46s"/>
+      <rect class="dot g k13" x="533.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.35s,2.40s"/>
+      <rect class="dot g k17" x="540.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.30s,2.46s"/>
+      <rect class="dot g k12" x="547.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.25s,2.40s"/>
+      <rect class="dot g k8" x="574.20" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.18s,2.46s"/>
+      <rect class="dot g k14" x="581.00" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.22s,2.40s"/>
+      <rect class="dot g k22" x="587.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.31s,2.46s"/>
+      <rect class="dot g k7" x="594.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.25s,2.40s"/>
+      <rect class="dot g k15" x="601.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.32s,2.46s"/>
+      <rect class="dot g k13" x="621.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.19s,3.18s"/>
+      <rect class="dot g k15" x="628.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.35s,2.40s"/>
+      <rect class="dot g k3" x="635.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.31s,2.46s"/>
+      <rect class="dot g k4" x="662.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.40s,2.52s"/>
+      <rect class="dot g k9" x="669.40" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.32s,2.70s"/>
+      <rect class="dot g k16" x="689.80" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.34s,2.76s"/>
+      <rect class="dot g k6" x="696.60" y="113.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.46s,2.82s"/>
+      <rect class="dot k19" x="105.00" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.45s"/>
+      <rect class="dot k11" x="111.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.37s"/>
+      <rect class="dot k15" x="118.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.39s"/>
+      <rect class="dot k2" x="125.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.35s"/>
+      <rect class="dot k2" x="132.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.44s"/>
+      <rect class="dot k8" x="139.00" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.48s"/>
+      <rect class="dot k22" x="145.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.48s"/>
+      <rect class="dot k2" x="173.00" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.43s"/>
+      <rect class="dot k17" x="179.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.47s"/>
+      <rect class="dot k12" x="261.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.80s"/>
+      <rect class="dot k8" x="268.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.83s"/>
+      <rect class="dot k8" x="315.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.96s"/>
+      <rect class="dot k3" x="322.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.85s"/>
+      <rect class="dot k1" x="329.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.92s"/>
+      <rect class="dot k10" x="336.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:1.01s"/>
+      <rect class="dot k21" x="343.00" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.96s"/>
+      <rect class="dot k17" x="349.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.98s"/>
+      <rect class="dot k12" x="356.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.91s"/>
+      <rect class="dot k21" x="363.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.94s"/>
+      <rect class="dot k23" x="370.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.98s"/>
+      <rect class="dot k11" x="377.00" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:1.10s"/>
+      <rect class="dot g k3" x="404.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.31s,2.88s"/>
+      <rect class="dot g k5" x="411.00" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.42s,2.94s"/>
+      <rect class="dot g k9" x="417.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.50s,3.00s"/>
+      <rect class="dot g k2" x="424.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.45s,3.06s"/>
+      <rect class="dot g k2" x="431.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.39s,3.00s"/>
+      <rect class="dot g k20" x="438.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.48s,3.06s"/>
+      <rect class="dot g k23" x="458.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.41s,2.94s"/>
+      <rect class="dot g k23" x="465.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.54s,3.00s"/>
+      <rect class="dot g k9" x="485.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.37s,2.88s"/>
+      <rect class="dot g k3" x="492.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.45s,2.94s"/>
+      <rect class="dot g k9" x="513.00" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.34s,2.82s"/>
+      <rect class="dot g k7" x="519.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.45s,2.88s"/>
+      <rect class="dot g k2" x="540.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.33s,2.76s"/>
+      <rect class="dot g k21" x="547.00" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.35s,2.82s"/>
+      <rect class="dot g k0" x="567.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.42s,2.70s"/>
+      <rect class="dot g k17" x="574.20" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.27s,2.76s"/>
+      <rect class="dot g k4" x="594.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.39s,2.70s"/>
+      <rect class="dot g k16" x="601.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.43s,2.76s"/>
+      <rect class="dot g k9" x="628.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.31s,2.70s"/>
+      <rect class="dot g k4" x="635.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.27s,2.76s"/>
+      <rect class="dot g k11" x="662.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.31s,2.82s"/>
+      <rect class="dot g k23" x="669.40" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.35s,2.88s"/>
+      <rect class="dot g k13" x="689.80" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.45s,2.94s"/>
+      <rect class="dot g k15" x="696.60" y="120.20" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.45s,3.00s"/>
+      <rect class="dot k5" x="105.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.37s"/>
+      <rect class="dot k2" x="111.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.37s"/>
+      <rect class="dot k7" x="139.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.34s"/>
+      <rect class="dot k13" x="145.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.47s"/>
+      <rect class="dot k23" x="173.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.54s"/>
+      <rect class="dot k11" x="179.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.64s"/>
+      <rect class="dot k12" x="261.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.72s"/>
+      <rect class="dot k9" x="268.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.65s"/>
+      <rect class="dot k8" x="315.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.92s"/>
+      <rect class="dot k10" x="322.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.99s"/>
+      <rect class="dot k9" x="343.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:1.00s"/>
+      <rect class="dot k19" x="349.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:1.04s"/>
+      <rect class="dot k5" x="370.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:1.06s"/>
+      <rect class="dot k20" x="377.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:1.04s"/>
+      <rect class="dot g k14" x="404.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.46s,3.06s"/>
+      <rect class="dot g k10" x="411.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.42s,2.46s"/>
+      <rect class="dot g k20" x="417.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.44s,2.52s"/>
+      <rect class="dot g k4" x="424.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.59s,2.58s"/>
+      <rect class="dot g k23" x="431.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.46s,2.64s"/>
+      <rect class="dot g k11" x="458.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.60s,2.70s"/>
+      <rect class="dot g k18" x="465.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.50s,2.70s"/>
+      <rect class="dot g k20" x="485.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.57s,2.76s"/>
+      <rect class="dot g k18" x="492.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.41s,2.46s"/>
+      <rect class="dot g k11" x="513.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.54s,2.52s"/>
+      <rect class="dot g k23" x="519.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.52s,2.58s"/>
+      <rect class="dot g k9" x="540.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.66s,2.64s"/>
+      <rect class="dot g k18" x="547.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.65s,2.70s"/>
+      <rect class="dot g k11" x="567.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.49s,2.76s"/>
+      <rect class="dot g k12" x="574.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.53s,2.40s"/>
+      <rect class="dot g k3" x="594.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.52s,2.46s"/>
+      <rect class="dot g k22" x="601.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.59s,2.70s"/>
+      <rect class="dot g k10" x="628.60" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.61s,2.76s"/>
+      <rect class="dot g k2" x="635.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.58s,2.40s"/>
+      <rect class="dot g k3" x="669.40" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.52s,2.46s"/>
+      <rect class="dot g k21" x="676.20" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.49s,2.64s"/>
+      <rect class="dot g k13" x="683.00" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.61s,2.70s"/>
+      <rect class="dot g k0" x="689.80" y="127.00" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.70s,2.76s"/>
+      <rect class="dot k4" x="105.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.30s"/>
+      <rect class="dot k1" x="111.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.33s"/>
+      <rect class="dot k12" x="139.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.38s"/>
+      <rect class="dot k14" x="145.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.55s"/>
+      <rect class="dot k8" x="173.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.56s"/>
+      <rect class="dot k4" x="179.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.59s"/>
+      <rect class="dot k14" x="261.40" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.84s"/>
+      <rect class="dot k12" x="268.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.79s"/>
+      <rect class="dot k0" x="315.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.95s"/>
+      <rect class="dot k21" x="322.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.86s"/>
+      <rect class="dot k5" x="343.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.93s"/>
+      <rect class="dot k4" x="349.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.88s"/>
+      <rect class="dot k15" x="370.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.95s"/>
+      <rect class="dot k18" x="377.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:1.05s"/>
+      <rect class="dot g k10" x="404.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.50s,2.46s"/>
+      <rect class="dot g k22" x="411.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.53s,2.52s"/>
+      <rect class="dot g k7" x="458.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.66s,2.58s"/>
+      <rect class="dot g k22" x="465.40" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.52s,2.64s"/>
+      <rect class="dot g k23" x="485.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.49s,2.70s"/>
+      <rect class="dot g k9" x="492.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.56s,2.76s"/>
+      <rect class="dot g k5" x="513.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.61s,3.00s"/>
+      <rect class="dot g k2" x="519.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.77s,3.06s"/>
+      <rect class="dot g k0" x="540.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.67s,3.00s"/>
+      <rect class="dot g k21" x="547.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.61s,3.06s"/>
+      <rect class="dot g k0" x="567.40" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.61s,2.94s"/>
+      <rect class="dot g k20" x="574.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.72s,3.00s"/>
+      <rect class="dot g k19" x="594.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.77s,3.06s"/>
+      <rect class="dot g k20" x="601.40" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.59s,3.00s"/>
+      <rect class="dot g k14" x="628.60" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.70s,3.06s"/>
+      <rect class="dot g k22" x="635.40" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.58s,3.00s"/>
+      <rect class="dot g k3" x="669.40" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.69s,3.06s"/>
+      <rect class="dot g k7" x="676.20" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.57s,3.00s"/>
+      <rect class="dot g k12" x="683.00" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.57s,3.06s"/>
+      <rect class="dot g k6" x="689.80" y="133.80" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.64s,3.00s"/>
+      <rect class="dot k5" x="105.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.30s"/>
+      <rect class="dot k21" x="111.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.44s"/>
+      <rect class="dot k13" x="139.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.46s"/>
+      <rect class="dot k5" x="145.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.41s"/>
+      <rect class="dot k0" x="173.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.41s"/>
+      <rect class="dot k4" x="179.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.57s"/>
+      <rect class="dot k19" x="207.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.65s"/>
+      <rect class="dot k17" x="213.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.66s"/>
+      <rect class="dot k21" x="261.40" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.63s"/>
+      <rect class="dot k1" x="268.20" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.84s"/>
+      <rect class="dot k0" x="315.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.81s"/>
+      <rect class="dot k10" x="322.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.92s"/>
+      <rect class="dot k3" x="343.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.94s"/>
+      <rect class="dot k18" x="349.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.86s"/>
+      <rect class="dot k10" x="370.20" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.89s"/>
+      <rect class="dot k8" x="377.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.90s"/>
+      <rect class="dot g k4" x="404.20" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.66s,3.06s"/>
+      <rect class="dot g k15" x="411.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.54s,2.94s"/>
+      <rect class="dot g k17" x="458.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.72s,3.00s"/>
+      <rect class="dot g k14" x="465.40" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.73s,3.06s"/>
+      <rect class="dot g k15" x="485.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.64s,3.12s"/>
+      <rect class="dot g k18" x="492.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.14s,2.70s"/>
+      <rect class="dot g k12" x="513.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.22s,2.76s"/>
+      <rect class="dot g k7" x="519.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.05s,2.82s"/>
+      <rect class="dot g k22" x="540.20" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.25s,2.88s"/>
+      <rect class="dot g k11" x="547.00" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.18s,2.94s"/>
+      <rect class="dot g k20" x="567.40" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.13s,2.64s"/>
+      <rect class="dot g k3" x="574.20" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.09s,2.70s"/>
+      <rect class="dot g k5" x="594.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.20s,2.76s"/>
+      <rect class="dot g k13" x="601.40" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.16s,2.82s"/>
+      <rect class="dot g k7" x="628.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.24s,2.88s"/>
+      <rect class="dot g k17" x="635.40" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.19s,2.94s"/>
+      <rect class="dot g k19" x="662.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.28s,3.00s"/>
+      <rect class="dot g k23" x="669.40" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.07s,2.64s"/>
+      <rect class="dot g k0" x="689.80" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.13s,2.70s"/>
+      <rect class="dot g k4" x="696.60" y="140.60" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.11s,2.94s"/>
+      <rect class="dot k18" x="105.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.35s"/>
+      <rect class="dot k18" x="111.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.30s"/>
+      <rect class="dot k18" x="139.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.41s"/>
+      <rect class="dot k13" x="145.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.44s"/>
+      <rect class="dot k13" x="166.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.55s"/>
+      <rect class="dot k10" x="173.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.60s"/>
+      <rect class="dot k18" x="179.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.63s"/>
+      <rect class="dot k0" x="186.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.55s"/>
+      <rect class="dot k4" x="207.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.56s"/>
+      <rect class="dot k13" x="213.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.51s"/>
+      <rect class="dot k3" x="247.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.66s"/>
+      <rect class="dot k17" x="254.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#2a4536" style="animation-delay:0.79s"/>
+      <rect class="dot k16" x="261.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.84s"/>
+      <rect class="dot k22" x="268.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.84s"/>
+      <rect class="dot k6" x="275.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.78s"/>
+      <rect class="dot k4" x="281.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.75s"/>
+      <rect class="dot k19" x="315.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.96s"/>
+      <rect class="dot k13" x="322.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.91s"/>
+      <rect class="dot k15" x="343.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:1.04s"/>
+      <rect class="dot k18" x="349.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.97s"/>
+      <rect class="dot k18" x="370.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:1.01s"/>
+      <rect class="dot k7" x="377.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.97s"/>
+      <rect class="dot g k2" x="404.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.26s,3.00s"/>
+      <rect class="dot g k19" x="411.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.03s,2.64s"/>
+      <rect class="dot g k13" x="465.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.21s,2.70s"/>
+      <rect class="dot g k4" x="472.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.10s,2.64s"/>
+      <rect class="dot g k5" x="479.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.14s,2.70s"/>
+      <rect class="dot g k6" x="485.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.15s,2.64s"/>
+      <rect class="dot g k0" x="492.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.19s,2.70s"/>
+      <rect class="dot g k22" x="519.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.15s,2.64s"/>
+      <rect class="dot g k3" x="526.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.23s,2.70s"/>
+      <rect class="dot g k11" x="533.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.15s,2.94s"/>
+      <rect class="dot g k21" x="540.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.13s,3.00s"/>
+      <rect class="dot g k2" x="547.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.10s,2.64s"/>
+      <rect class="dot g k4" x="574.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.13s,2.70s"/>
+      <rect class="dot g k4" x="581.00" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.20s,2.76s"/>
+      <rect class="dot g k10" x="587.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.09s,2.82s"/>
+      <rect class="dot g k21" x="594.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.28s,2.88s"/>
+      <rect class="dot g k22" x="601.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.15s,2.94s"/>
+      <rect class="dot g k7" x="621.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.23s,3.00s"/>
+      <rect class="dot g k6" x="628.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#216e39" style="animation-delay:1.21s,2.70s"/>
+      <rect class="dot g k4" x="635.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.07s,2.76s"/>
+      <rect class="dot g k21" x="642.20" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#30a14e" style="animation-delay:1.23s,2.82s"/>
+      <rect class="dot g k4" x="662.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.20s,2.88s"/>
+      <rect class="dot g k4" x="669.40" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.19s,2.94s"/>
+      <rect class="dot g k11" x="689.80" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#195c2e" style="animation-delay:1.18s,2.40s"/>
+      <rect class="dot g k4" x="696.60" y="147.40" width="5.20" height="5.20" rx="1.20" fill="#40c463" style="animation-delay:1.35s,2.46s"/>
+      <rect class="dot k3" x="213.80" y="154.20" width="5.20" height="5.20" rx="1.20" fill="#16241c" style="animation-delay:0.63s"/>
+      <rect class="dot k7" x="207.00" y="161.00" width="5.20" height="5.20" rx="1.20" fill="#1f3328" style="animation-delay:0.54s"/>
+    </g>
+    <text x="52" y="209" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#1b2e22">BUILD. CRAFT. SHIP.</text>
+    <text x="52" y="224" class="mono" font-size="9" font-weight="500" letter-spacing="1.1" fill="#617a6b">CODING / AI / DATA ENGINEERING / SEATUNNEL</text>
+    <rect x="682" y="199" width="9.5" height="9.5" rx="2.2" fill="#ebedf0"/>
+    <rect x="696" y="199" width="9.5" height="9.5" rx="2.2" fill="#9be9a8"/>
+    <rect x="710" y="199" width="9.5" height="9.5" rx="2.2" fill="#40c463"/>
+    <rect x="724" y="199" width="9.5" height="9.5" rx="2.2" fill="#30a14e"/>
+    <rect x="738" y="199" width="9.5" height="9.5" rx="2.2" fill="#216e39"/>
+    <text x="748" y="224" text-anchor="end" class="mono" font-size="8.8" font-weight="500" letter-spacing="1.2" fill="#617a6b">ONE COMMIT AT A TIME</text>
+  </g>
+  <rect x="0.5" y="0.5" width="799" height="249" rx="16" fill="none" stroke="#d6e7dc" stroke-width="1"/>
+</svg>
